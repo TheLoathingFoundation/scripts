@@ -1511,4 +1511,15 @@ export const itemPools: Record<string, ItemPool> = {
 			{ name: "unopened tiny stillsuit", quantity: 2 },
 		],
 	},
+	"2026-12": {
+		standard: [
+			{ name: "boxed bat wings", quantity: 1 },
+			{ name: "packaged Monodent of the Sea", quantity: 1 },
+		],
+		legacy: [
+			{ name: "cursed monkey glove", quantity: 1 },
+			{ name: "mint condition magnifying glass", quantity: 2 },
+			{ name: "unopened tiny stillsuit", quantity: 1 },
+		],
+	},
 };
