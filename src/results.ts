@@ -16,7 +16,9 @@ export const loadResults = (): Record<string, Result[]> => {
 
 export const saveResults = (results: Record<string, Result[]>) => {
 	const resultsBuffer = JSON.stringify(results);
-	bufferToFile(resultsBuffer, getResultsFileName());
+	if (!bufferToFile(resultsBuffer, getResultsFileName())) {
+		throw new Error(`Could not write ${getResultsFileName()}`);
+	}
 };
 
 export const getResultsByDate = (date: Date): Result[] => {

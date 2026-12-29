@@ -4,6 +4,7 @@ import { myId } from "kolmafia";
 import {
 	announceStart,
 	announceWinners,
+	drawWinners,
 	dumpDisplayCase,
 	generateLegacyPool,
 	generateMonthlyPool,
@@ -29,6 +30,14 @@ const config = Args.create(
 		}),
 		processInbox: Args.flag({
 			help: "Process kmails for the current month.",
+			setting: "",
+		}),
+		drawWinners: Args.flag({
+			help: "Randomly draw and register the month's winners from the remaining entrants (dry-run unless forRealsies).",
+			setting: "",
+		}),
+		count: Args.number({
+			help: "The most winners to draw in this run (draws all of them by default)",
 			setting: "",
 		}),
 		registerResult: Args.flag({
@@ -114,6 +123,11 @@ export function main(command = "help"): void {
 
 	if (config.processInbox) {
 		processInbox(baseDate, config.forRealsies, config.debug);
+		return;
+	}
+
+	if (config.drawWinners) {
+		drawWinners(baseDate, config.count, config.forRealsies, config.debug);
 		return;
 	}
 

@@ -25,18 +25,19 @@ export const registerResult = (
 	}
 
 	const item = getItemByRankCode(rankCode, itemPool);
-	results[key].push({
+	const result = {
 		playerId: playerId,
 		playerName: getPlayerName(Number.parseInt(playerId)),
 		item: item.name,
 		date: date.toISOString(),
 		rankCode: rankCode,
-	});
-	results[key].forEach((result) => {
-		console.log(`${result.playerName} (#${result.playerId}): ${result.item} (${result.rankCode})`);
-	});
+	};
+	results[key].push(result);
+	const description = `${result.playerName} (#${playerId}): ${result.item} (${rankCode})`;
+	console.log(description);
 
 	if (save && !debug) {
 		saveResults(results);
 	}
+	return description;
 };

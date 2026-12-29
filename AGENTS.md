@@ -28,6 +28,7 @@ src/
 │   ├── announceStart.ts
 │   ├── announceWinners.ts
 │   ├── processInbox.ts
+│   ├── drawWinners.ts        # Draw + register winners, and write the draw up for GitHub
 │   ├── registerResult.ts
 │   ├── generateStatistics.ts
 │   ├── generateLegacyPool.ts # Suggest a legacy pool from display-case prices
@@ -49,6 +50,7 @@ src/
 ├── displayCase.ts       # Read/arrange display-case shelves via raw KoLmafia requests
 ├── format.ts            # Rhino-safe meat formatter (toLocaleString is unavailable)
 ├── entries.ts           # Load/save monthly entry JSON files
+├── entrants.ts          # Who can still win, and which item they would get
 ├── results.ts           # Load/save raffle results JSON
 ├── itemPools.ts         # Item pool lookups and rank code utilities
 └── time.ts              # Date formatting and key generation helpers
@@ -60,6 +62,7 @@ src/
 - **Participants** are a static array of player IDs in `src/data/participants.ts`.
 - **Entries** (player rankings) are stored as JSON files on KoLmafia's filesystem: `TLF-entries-YYYY-MM.json`.
 - **Results** (raffle outcomes) are stored in a single file: `TLF-raffle-results.json`.
+- **Draw write-ups** (each list, roll and winner) are stored as Markdown files to post on GitHub: `TLF-draw-YYYY-MM.md`.
 - **Message log** tracks processed kmails to avoid duplicates: `TLF-message-log.json`.
 
 ### Rank code system
@@ -91,6 +94,7 @@ Tasks:
 7. **`syncMintingPool`** — Deposit and shelve Mr. A's / Uncle Bucks onto the Minting Pool
 8. **`generateLegacyPool`** — Suggest a legacy pool from the display case using live mall prices
 9. **`dumpDisplayCase`** — Snapshot the display case (with prices) to a JSON file for node-side scripts
+10. **`drawWinners`** — Draw and record winners until nobody has an available choice left, or `count` winners per run (the dry run lists the entrants without rolling)
 
 ## How to Add a New Task
 

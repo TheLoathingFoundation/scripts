@@ -43,8 +43,10 @@ Notes:
 - Command names for the 🔧 steps are proposals, not final.
 
 After kickoff, the rest of the raffle runs later in the month via `tlf
-processInbox` (collect rankings), `tlf registerResult` (record winners), and `tlf
-announceWinners`.
+processInbox` (collect rankings), `tlf drawWinners` (draw and record the winners,
+then print the `gh` command that posts the draw to GitHub), and `tlf
+announceWinners`. If a draw needs to be taken step by step, `count=1` draws one
+winner per run and each run carries on from the last.
 
 ### Command reference
 
@@ -57,7 +59,8 @@ announceWinners`.
 | `tlf dumpDisplayCase` | Snapshot the display case (with prices) to JSON |
 | `tlf kickoff` | Send the monthly raffle announcement kmail |
 | `tlf processInbox` | Read incoming kmails, parse rankings, save entries |
-| `tlf registerResult` | Record a raffle winner |
+| `tlf drawWinners` | List the remaining entrants, or draw and record the winners (all of them, or `count` per run) |
+| `tlf registerResult` | Record a raffle winner by hand |
 | `tlf announceWinners` | Send the results kmail |
 | `tlf generateStatistics` | Print participation / distribution stats |
 
