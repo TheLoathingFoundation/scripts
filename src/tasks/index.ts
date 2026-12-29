@@ -1,5 +1,6 @@
 export * from "./announceStart";
 export * from "./announceWinners";
+export * from "./drawWinners";
 export * from "./dumpDisplayCase";
 export * from "./generateLegacyPool";
 export * from "./generateMonthlyPool";

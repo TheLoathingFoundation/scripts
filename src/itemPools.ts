@@ -4,6 +4,9 @@ import { itemPools } from "./data/itemPools";
 import { getDateKey } from "./time";
 import type { ItemPool } from "./types";
 
+// The kickoff message in announceStart.ts promises the same number.
+export const LEGACY_ITEMS_PER_MONTH = 4;
+
 export const getItemPool = (baseDate: Date): ItemPool => {
 	const key = getDateKey(baseDate);
 	return itemPools[key];
